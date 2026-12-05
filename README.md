@@ -7,6 +7,8 @@
 
 Key Metric: **Delta dCor** (ΔdCor = dCor_After - dCor_Before). A high **ΔdCor** serves as a diagnostic signal for symmetric, non-linear relationships.
 
+> **Related repository**: the SoftwareX manuscript source (`swx.tex`), figures and summary CSVs live in [acedcor-softwarex](https://github.com/ssangmin-junior/acedcor-softwarex). This repository holds the package code and the script that regenerates the paper figures.
+
 ## Features
 
 - **Unified Interface**: Perform ACE transformation and dCor calculation in a single function.
@@ -51,12 +53,9 @@ y = x**2 + np.random.normal(0, 0.1, 500)
 results = calculate_dcor_improvement(x, y, verbose=True)
 
 # 3. Inspect Results
-print(f"dCor Before: {results['dcor_before']:.4f}") 
-# Expected: Low (~0.1-0.2) because dCor on raw parabola is weak? 
-# Actually dCor detects dependence (approx 0.4-0.5), but Pearson is ~0.
-print(f"dCor After:  {results['dcor_after']:.4f}")  
-# Expected: High (~0.9-1.0) linearity after transformation
-print(f"Improvement: {results['delta_dcor']:.4f}")
+print(f"dCor Before: {results['dcor_before']:.4f}")  # dCor on the raw (x, y)
+print(f"dCor After:  {results['dcor_after']:.4f}")   # dCor after ACE transformation
+print(f"Improvement: {results['delta_dcor']:.4f}")   # delta dCor = after - before
 ```
 
 ## Reproducibility (Paper Results)
@@ -88,6 +87,16 @@ python generate_assets.py
 If you use this software in your research, please cite:
 
 > S. M. Park and H.-M. Kim, "acedcor: A Python package for detecting and diagnosing nonlinear relationships using ACE and Distance Correlation," *SoftwareX* (Submitted), 2025.
+
+```bibtex
+@article{park_acedcor,
+  author  = {Park, S. M. and Kim, H.-M.},
+  title   = {acedcor: A Python package for detecting and diagnosing nonlinear relationships using ACE and Distance Correlation},
+  journal = {SoftwareX},
+  note    = {Submitted},
+  year    = {2025}
+}
+```
 
 ## License
 
